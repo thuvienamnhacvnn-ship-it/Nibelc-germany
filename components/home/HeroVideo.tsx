@@ -22,12 +22,27 @@ const DUNG_ANH = false;
 export function HeroVideo({
   anh = "/assets/home/hero-anh.jpg",
   anhDoc = "",
+  anhThiep,
+  anhThiepDoc,
 }: {
   /** ảnh nền bản máy tính — nhân viên đổi được ở mục "Banner trang chủ" */
   anh?: string;
   /** ảnh nền bản điện thoại; RỖNG (mặc định) = chạy video dọc như Sếp chốt */
   anhDoc?: string;
+  /** Tạm thời (thiệp chúc): ảnh cố định thay video cho mọi khổ màn */
+  anhThiep?: string;
+  /** bản dọc của ảnh trên, dùng cho điện thoại */
+  anhThiepDoc?: string;
 }) {
+  if (anhThiep) {
+    return (
+      <picture>
+        {anhThiepDoc && <source media="(max-width: 1023px)" srcSet={anhThiepDoc} />}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src={anhThiep} alt="" aria-hidden="true" fetchPriority="high" className="absolute inset-0 -z-20 h-full w-full object-cover" />
+      </picture>
+    );
+  }
   const [dien, setDien] = useState<null | boolean>(null);
   const imLang = useGiamChuyenDong();
   const video = useRef<HTMLVideoElement>(null);

@@ -10,6 +10,8 @@ import { SearchBar } from "@/components/home/SearchBar";
 import { HeroHud } from "@/components/home/HeroHud";
 import { HeroVideo } from "@/components/home/HeroVideo";
 import { NhomNhanVat } from "@/components/home/NhomNhanVat";
+import { ThiepChucTet } from "@/components/home/ThiepChucTet";
+import { THIEP_CHUC_TET } from "@/data/thiep-chuc-tet";
 import { CumTieuDe, type ChuTieuDe } from "@/components/home/CumTieuDe";
 import { LogoDong } from "@/components/home/LogoDong";
 import { NavLink } from "@/components/layout/NavLink";
@@ -45,6 +47,7 @@ export function Hero({
   banner,
   soDon,
   soSuat,
+  thiep = false,
 }: {
   /** đơn hiện trên thẻ hero theo từng ngành — đã dịch sẵn phía server */
   donTheoNganh: Record<string, JobFull>;
@@ -54,6 +57,8 @@ export function Hero({
   nganh: NganhTim[];
   /** ảnh nền + chữ cụm tiêu đề đọc từ CSDL (mục "trang-chu.banner"); thiếu thì dùng từ điển + ảnh tĩnh như cũ */
   banner?: { anh: string; anhDoc: string; chu: ChuTieuDe };
+  /** Tạm thời: thay cụm logo + tiêu đề bằng thiệp chúc (data/thiep-chuc-tet.ts) */
+  thiep?: boolean;
 }) {
   const hero = useHeroJobRotation(donTheoNganh);
   const tx = useT(home);
@@ -70,8 +75,8 @@ export function Hero({
   return (
     <section data-theme-island="dark" className="relative isolate min-h-[calc(100svh-var(--nb-header))] overflow-hidden lg:min-h-[calc(100vh-40px)]">
       {/* ---------- NỀN: video, bản ngang cho desktop và bản dọc cho điện thoại ---------- */}
-      <HeroVideo anh={banner?.anh} anhDoc={banner?.anhDoc} />
-      <HeroHud soDon={soDon} soSuat={soSuat} />
+      <HeroVideo anh={banner?.anh} anhDoc={banner?.anhDoc} anhThiep={thiep ? THIEP_CHUC_TET.nenHero : undefined} anhThiepDoc={thiep ? THIEP_CHUC_TET.nenHeroDoc : undefined} />
+      {!thiep && <HeroHud soDon={soDon} soSuat={soSuat} />}
 
       {/* KHÔNG phủ lớp màu nào lên video. Chữ hero đọc được nhờ bóng chữ
           riêng (.nb-bong-chu), không nhờ làm tối cả khung hình. */}
@@ -99,6 +104,7 @@ export function Hero({
         dich={0}
         w={1005}
         h={822}
+        lui={thiep}
       />
 
       <NhomNhanVat
@@ -109,6 +115,7 @@ export function Hero({
         dich={0}
         w={909}
         h={822}
+        lui={thiep}
       />
 
       {/* ---------- KHỐI GIỮA ---------- */}
@@ -131,6 +138,7 @@ export function Hero({
                   phía trên (ngay dưới header), chiếm 0px trong dòng chảy.
               Logo đứng NGOÀI khối đổi tiêu đề/thẻ đơn nên bấm tệp ngành nó
               không nhảy. */}
+          {!thiep && (
           <NavLink
             href="/"
             aria-label={tx.logoAria}
@@ -152,12 +160,13 @@ export function Hero({
                 nó và dải phong bì đứng nguyên chỗ. */}
             <LogoDong className="mx-auto w-[300px] lg:w-[360px]" />
           </NavLink>
+          )}
           {/* Bấm một tệp thì CẢ CỤM tiêu đề nhường chỗ cho thẻ đơn — đúng
               quy luật Sếp đặt từ đầu.
               Khối này KHOÁ CHIỀU CAO: cụm tiêu đề cao hơn thẻ đơn, nếu để nó
               tự co thì lúc đổi qua lại dải tệp bên dưới bị nhấc lên hạ xuống
               theo. Hai nhánh cùng neo tuyệt đối ở mép trên. */}
-          <div className="relative h-[408px] w-full">
+          <div className={`relative w-full ${thiep ? "mt-[64px] h-[calc(92vw*1.333)] lg:mt-0 min-[721px]:h-[calc(min(640px,88vw)*0.875)] lg:h-[calc(min(640px,43vw)*0.875)] min-[1280px]:h-[calc(min(640px,47vw)*0.875)]" : "h-[408px]"}`}>
             <AnimatePresence mode="wait" custom={{ doiTiep: hero.doiTiep, huong: hero.huong }}>
               {hero.dangHienJob && hero.job ? (
                 <motion.div
@@ -179,11 +188,15 @@ export function Hero({
                   {/* Máy tính: trước đây cụm này có lg:-mt-8 (nhấc lên 32px).
                       Bỏ đi để nhường đúng khoảng đó cho logo 3D phía trên —
                       khối ngoài khoá 408px nên thanh tìm kiếm không đổi chỗ. */}
+                  {thiep ? (
+                    <ThiepChucTet />
+                  ) : (
                   <CumTieuDe
                     chu={chu}
                     deDong1={tx.dong1De}
                     className="lg:max-w-[min(860px,60vw)]"
                   />
+                  )}
                 </motion.div>
               )}
             </AnimatePresence>
@@ -193,7 +206,7 @@ export function Hero({
               nguyên đây. */}
           {/* 120px trừ phần logo to ra đã đẩy xuống: 61px ở điện thoại, 42px ở
               máy tính — thanh tìm kiếm không đổi chỗ so với trước. */}
-          <div className="mt-[59px] w-[min(500px,84vw)] lg:mt-[78px]">
+          <div className={`w-[min(500px,84vw)] ${thiep ? "mt-5 lg:mt-6" : "mt-[59px] lg:mt-[78px]"}`}>
             <SearchBar don={goiYDon} nganh={nganh} />
           </div>
         </div>

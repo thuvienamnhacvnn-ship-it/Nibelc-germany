@@ -1,4 +1,5 @@
 import { TechText } from "@/components/ui/TechText";
+import { thiepDangBat } from "@/data/thiep-chuc-tet";
 import { CongDuLieu } from "@/components/home/CongDuLieu";
 import { MangLuoi } from "@/components/home/MangLuoi";
 import "@/components/home/hieu-ung-home.css";
@@ -47,6 +48,7 @@ export default async function Page() {
 
   return <>
     <Hero
+      thiep={thiepDangBat()}
       soDon={ds.filter(j => !j.isSample).length}
       soSuat={ds.filter(j => !j.isSample).reduce((tong, j) => tong + j.vacancies, 0)}
       donTheoNganh={donHeroTheoNganh(ds)}
