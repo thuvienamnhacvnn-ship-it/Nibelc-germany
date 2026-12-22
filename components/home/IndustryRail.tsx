@@ -26,7 +26,11 @@ export function IndustryRail({
   dangChon,
   onChon,
   onHover,
+  visa17 = false,
+  visa17Cover = "",
 }: {
+  visa17?: boolean;
+  visa17Cover?: string;
   dangChon: string | null;
   onChon: (id: string, tep: ViTriTep) => void;
   onHover: (v: boolean) => void;
@@ -39,7 +43,7 @@ export function IndustryRail({
 
   // Chỉ một lượt: Sếp muốn cụm phong bì gọn ở giữa chân banner, không trải
   // kín hai bên. Vẫn cuộn ngang được bên trong khung hẹp.
-  const ds = INDUSTRIES;
+  const ds: typeof INDUSTRIES = visa17 ? [{ id:"visa17", slug:"visa-17-tim-cho-hoc-nghe-tai-duc", code:"17", titleVi:"Visa §17", titleDe:"Visum §17", icon:"GraduationCap", accent:"#D9B878", envelope:"", cover:visa17Cover }, ...INDUSTRIES] : INDUSTRIES;
 
   /** Danh sách chỉ còn một lượt nên không phải kéo về giữa nữa */
   const veGiua = useCallback(() => {}, []);

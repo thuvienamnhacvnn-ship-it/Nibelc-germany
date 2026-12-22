@@ -200,6 +200,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
             </Khoi>
           )}
 
+          {job.id !== "visa-17-tim-cho-hoc-nghe-tai-duc" && (
           <Khoi tieuDe={tx.ct.quyTrinh}>
             <ol className="grid gap-2.5 sm:grid-cols-2 sm:gap-3">
               {tx.ct.buoc.map((b, i) => (
@@ -212,6 +213,7 @@ export default async function Page({ params }: { params: Promise<{ slug: string 
               ))}
             </ol>
           </Khoi>
+          )}
         </article>
 
         {/* ---------------- PHẢI ---------------- */}

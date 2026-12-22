@@ -44,6 +44,8 @@ export function donHeroTheoNganh(ds: JobFull[]): Record<string, JobFull> {
     const dich = goc && theoId.get(goc.id);
     if (goc && dich) ra[n.id] = { ...dich, image: goc.image };
   }
+  const visa17 = ds.find(j => j.id === "visa-17-tim-cho-hoc-nghe-tai-duc");
+  if (visa17) ra.visa17 = visa17;
   return ra;
 }
 

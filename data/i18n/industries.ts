@@ -9,6 +9,7 @@ import { timChoThieu } from "@/lib/i18n/du-lieu";
  * en → bảng dưới đây (khoá theo id).
  */
 const EN: Record<string, { title: string }> = {
+  visa17: { title: "Visa §17 – Training search" },
   pflege: { title: "Nursing & Healthcare" },
   gastronomie: { title: "Hospitality & Catering" },
   elektro: { title: "Electrical Engineering" },

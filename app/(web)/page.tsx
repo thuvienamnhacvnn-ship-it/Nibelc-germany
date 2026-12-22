@@ -42,7 +42,7 @@ export default async function Page() {
   const [ds, b, kho, bai] = await Promise.all([
     donHangTheoNgonNgu(lang), layNoiDung("trang-chu.banner", lang), demKho(), layBaiMoiNhat(lang),
   ]);
-  const noiBat = [...ds].sort((a, b) => b.gallery.length - a.gallery.length).slice(0, 6);
+  const noiBat = ds.slice(0, 6); // CMS order: newest submission receives the highest thu_tu.
   const soLieu = [kho.don, kho.suat, INDUSTRIES.length, kho.bai];
   const chang = getChang(lang);
 

@@ -112,7 +112,7 @@ export function FeaturedJob({
           </span>
         )}
         <span className="absolute top-3 right-3 rounded-full bg-[var(--nb-gold)] px-3 py-1 text-[12px] font-bold tracking-[0.05em] text-[var(--nb-ink)]">
-          {tx.dangTuyen}
+          {job.id === "visa-17-tim-cho-hoc-nghe-tai-duc" ? "Visa §17" : tx.dangTuyen}
         </span>
 
         {/* Sếp 14/10: tấm nền đen dưới chữ "che hết mặt và phần lớn ảnh minh
@@ -139,7 +139,7 @@ export function FeaturedJob({
 
           <div className="mt-2 flex flex-wrap items-center gap-x-3.5 gap-y-1.5">
             <span className="nb-display text-[clamp(17px,1.4vw,22px)] leading-none font-bold text-[var(--nb-accent-text)]">
-              {luongHienThi(job, lang, tx.thoaThuan)}
+              {job.id === "visa-17-tim-cho-hoc-nghe-tai-duc" ? "Visa §17" : luongHienThi(job, lang, tx.thoaThuan)}
             </span>
             <span className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--nb-heading)]">
               <MapPin size={13} className="shrink-0 text-[var(--nb-accent-text)]" />
@@ -147,7 +147,7 @@ export function FeaturedJob({
             </span>
             <span className="flex items-center gap-1.5 text-[13px] font-medium text-[var(--nb-heading)]">
               <Users size={13} className="shrink-0 text-[var(--nb-accent-text)]" />
-              {tx.soSuat(job.vacancies)}
+              {job.id === "visa-17-tim-cho-hoc-nghe-tai-duc" ? ({vi:"Liên hệ",en:"Enquire",de:"Auf Anfrage"}[lang]) : tx.soSuat(job.vacancies)}
             </span>
             {/* 12,5px: dưới 12px là dưới sàn đọc được (QA vòng 2).
                 Ẩn hẳn khi chưa biết đơn cần tiếng gì. */}
