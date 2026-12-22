@@ -48,7 +48,7 @@ export function NhomNhanVat({
       // hero đè lên mặt nhân vật — đúng thứ Sếp cấm. Bản dọc đã có video 9:16
       // với người thật rồi.
       className={`pointer-events-none absolute bottom-[58px] z-0 hidden lg:block ${
-        ben === "trai" ? (lui ? "left-[-3vw] origin-bottom-left" : "left-0 origin-bottom-left") : (lui ? "right-[4.5vw] origin-bottom-right" : "right-0 origin-bottom-right")
+        ben === "trai" ? (lui ? "left-0 ml-[-3vw] origin-bottom-left" : "left-0 origin-bottom-left") : (lui ? "right-0 mr-[-3vw] origin-bottom-right" : "right-0 origin-bottom-right")
       } ${rong}`}
     >
       {/* ---- BỆ NỔI ---- */}
