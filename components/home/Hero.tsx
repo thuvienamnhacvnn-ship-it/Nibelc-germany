@@ -162,7 +162,7 @@ export function Hero({
             <LogoDong className="mx-auto w-[300px] lg:w-[360px]" />
           </NavLink>
           )}
-          {donTheoNganh.visa17 && <button type="button" className="nb-btn-ghost mt-1 mb-2 min-h-11 px-4 text-xs lg:hidden" onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); hero.chonNganh("visa17", {x:r.x,y:r.y,w:r.width,h:r.height}); }}>Visa §17 · {({vi:"Đơn mới nhất",en:"Latest programme",de:"Neues Programm"}[lang])}</button>}
+          {donTheoNganh.visa17 && <button type="button" className={`nb-btn-ghost mt-1 mb-2 min-h-11 px-4 text-xs lg:hidden ${thiep ? "lg:!hidden" : ""}`} onClick={(e) => { const r = e.currentTarget.getBoundingClientRect(); hero.chonNganh("visa17", {x:r.x,y:r.y,w:r.width,h:r.height}); }}>Visa §17 · {({vi:"Đơn mới nhất",en:"Latest programme",de:"Neues Programm"}[lang])}</button>}
           {/* Bấm một tệp thì CẢ CỤM tiêu đề nhường chỗ cho thẻ đơn — đúng
               quy luật Sếp đặt từ đầu.
               Khối này KHOÁ CHIỀU CAO: cụm tiêu đề cao hơn thẻ đơn, nếu để nó
